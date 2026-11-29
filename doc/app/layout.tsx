@@ -1,8 +1,16 @@
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
+import 'xeerpe/animations.css'
 import './globals.scss'
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+	subsets: ['latin'],
+	variable: '--font-sans',
+})
 
 export const metadata: Metadata = {
 	title: 'nuitral',
+	description: 'UI suite for web components, React, Vue and Angular',
 }
 
 export default function RootLayout({
@@ -11,11 +19,8 @@ export default function RootLayout({
 	children: React.ReactNode
 }) {
 	return (
-		<html lang="en">
-			{/* 'demo-app' is the rootId the theming hook applies the theme to */}
-			<body id="demo-app" suppressHydrationWarning>
-				{children}
-			</body>
+		<html lang="en" className={plusJakartaSans.variable}>
+			<body>{children}</body>
 		</html>
 	)
 }
